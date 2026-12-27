@@ -41,7 +41,9 @@ function filterLines(data) {
       } catch (e) {
         value = undefined;
       }
-      if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+      // A successful parse here is necessarily an object: the first
+      // non-whitespace byte was '{', so no null/array check is needed.
+      if (value !== undefined) {
         parts.push(data.subarray(start, end), LF);
       }
     }
